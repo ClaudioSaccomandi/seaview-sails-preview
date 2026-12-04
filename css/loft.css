@@ -289,6 +289,13 @@ legend+*{clear:both;padding-top:.1rem}
 .foot li a{display:flex;align-items:center;min-height:2.75rem;overflow-wrap:anywhere}
 .foot p{color:var(--soft);font-size:.9375rem;margin:0}
 @media (min-width:48rem){.foot .wrap{grid-template-columns:1.3fr 1fr 1fr}.foot .fine{grid-column:1/-1}}
+/* Discreet builder credit on the footer’s last line.
+   #7a96a8 on --night #0a1626 is ~5.85:1, AA for small text, quieter than --soft. */
+.foot .fine{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;align-items:baseline;justify-content:space-between}
+.foot .fine p,.foot .credit{margin:0;font-size:.75rem;line-height:1.45;color:#7a96a8}
+.foot .credit a{color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-color:#7a96a899}
+.foot .credit a:hover,.foot .credit a:focus-visible{color:#9aafbd;text-decoration-color:currentColor}
+
 
 /* Anchors, contact heading */
 .anchor{display:block;position:relative;top:-1rem}
