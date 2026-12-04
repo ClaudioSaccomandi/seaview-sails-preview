@@ -12,10 +12,9 @@
   });
 
   // Single config spot for the Web3Forms access key (public client-side key
-  // for the free test form 'Seaview Sails website', delivering to
-  // claudiosaccomandi@gmail.com). If this is unset, submissions fall back to
-  // mailto and the call/email buttons.
-  const WEB3FORMS_ACCESS_KEY = '0230e6d4-863a-4a3a-8eb0-339b79c39d0a';
+  // for Todd's form, delivering only to todd@seaviewsails.co.nz). If this is
+  // unset, submissions fall back to mailto and the call/email buttons.
+  const WEB3FORMS_ACCESS_KEY = 'a0dc5646-08ed-46d7-9e2f-a59da6cc54ec';
   const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
   const hasWeb3FormsKey = WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== 'YOUR_WEB3FORMS_ACCESS_KEY';
 
