@@ -1,4 +1,4 @@
-// Menu, sail plan, quote form (opens an email, no backend) and phone bar. No dependencies.
+// Menu, sail plan, quote form (Web3Forms, with mailto fallback) and phone bar. No dependencies.
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -10,6 +10,14 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
+
+  // Single config spot for the Web3Forms access key (public client-side key
+  // for the free test form 'Seaview Sails website', delivering to
+  // claudiosaccomandi@gmail.com). If this is unset, submissions fall back to
+  // mailto and the call/email buttons.
+  const WEB3FORMS_ACCESS_KEY = '0230e6d4-863a-4a3a-8eb0-339b79c39d0a';
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  const hasWeb3FormsKey = WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== 'YOUR_WEB3FORMS_ACCESS_KEY';
 
   const form = $('#job-form');
   const setNeed = value => {
@@ -50,7 +58,43 @@
       if (e.target.getAttribute('aria-invalid')) error(e.target, '');
       status.textContent = '';
     });
-    form.addEventListener('submit', e => {
+    const ticketBody = (need, email, phone) => {
+      let body = [
+        'Name: ' + f.name.value.trim(),
+        'Email: ' + email,
+        'Phone: ' + phone,
+        'Boat type / length: ' + f.boat.value.trim(),
+        'What you need: ' + need,
+        '',
+        f.message.value.trim().slice(0, 1500)
+      ].join('\r\n');
+      if (body.length > 1800) body = body.slice(0, 1800) + '\r\n[truncated]';
+      return body;
+    };
+
+    const mailtoFallback = (need, email, phone, preface) => {
+      const body = ticketBody(need, email, phone);
+      const href = 'mailto:todd@seaviewsails.co.nz?subject=' + encodeURIComponent('Quote request: ' + need)
+        + '&body=' + encodeURIComponent(body);
+      status.textContent = '';
+      const lead = document.createElement('span');
+      lead.textContent = preface + ' ';
+      const mail = document.createElement('a');
+      mail.href = href;
+      mail.textContent = 'email Todd';
+      const mid = document.createElement('span');
+      mid.textContent = ' or ';
+      const call = document.createElement('a');
+      call.href = 'tel:+6421612004';
+      call.textContent = 'call 021 612 004';
+      const end = document.createElement('span');
+      end.textContent = '.';
+      status.append(lead, mail, mid, call, end);
+      mail.click();
+    };
+
+    const submitBtn = $('button[type=submit]', form);
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const email = f.email.value.trim(), phone = f.phone.value.trim();
       const checks = [
@@ -63,23 +107,48 @@
       const bad = checks.find(c => c[1]);
       if (bad) { status.textContent = 'Please check the marked fields.'; bad[0].focus(); return; }
       const need = f.need.options[f.need.selectedIndex].text;
-      let body = [
-        'Name: ' + f.name.value.trim(),
-        'Email: ' + email,
-        'Phone: ' + phone,
-        'Boat type / length: ' + f.boat.value.trim(),
-        'What you need: ' + need,
-        '',
-        f.message.value.trim().slice(0, 1500)
-      ].join('\r\n');
-      if (body.length > 1800) body = body.slice(0, 1800) + '\r\n[truncated]';
-      const link = document.createElement('a');
-      link.href = 'mailto:todd@seaviewsails.co.nz?subject=' + encodeURIComponent('Quote request: ' + need)
-        + '&body=' + encodeURIComponent(body);
-      link.textContent = 'Open the email again';
-      status.textContent = 'Your email app should open with the job ticket filled in. Press send there to reach Seaview. If nothing opens, call 021 612 004 or email todd@seaviewsails.co.nz. ';
-      status.append(link);
-      link.click();
+
+      // Honeypot: pretend success so bots do not fall through to mailto.
+      if (f.botcheck && f.botcheck.checked) {
+        status.textContent = 'Thanks, your enquiry has been sent to Seaview. We will be in touch.';
+        form.reset();
+        return;
+      }
+
+      const failNote = 'We could not send the form just now. You can still';
+      if (!hasWeb3FormsKey) {
+        mailtoFallback(need, email, phone, failNote);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      status.textContent = 'Sending your enquiry…';
+      try {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: 'New enquiry from seaviewsails website',
+            from_name: 'Seaview Sails website',
+            name: f.name.value.trim(),
+            email: email,
+            replyto: email,
+            phone: phone,
+            boat: f.boat.value.trim(),
+            need: need,
+            message: f.message.value.trim()
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data.message || 'Send failed');
+        status.textContent = 'Thanks, your enquiry has been sent to Seaview. We will be in touch.';
+        form.reset();
+      } catch (err) {
+        mailtoFallback(need, email, phone, failNote);
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
   }
 

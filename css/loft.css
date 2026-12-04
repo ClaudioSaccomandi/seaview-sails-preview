@@ -273,6 +273,9 @@ legend+*{clear:both;padding-top:.1rem}
 .ticket .btn{width:100%;margin-top:1.25rem}
 .ticket .status{margin:1rem 0 0;font-weight:700;color:var(--cloth-ink)}
 .status:not(:empty){border:2px solid var(--navy);padding:.9rem 1rem;background:#fff}
+/* Honeypot: hidden from people, present for Web3Forms botcheck */
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+
 
 /* Detail rows (services, about) */
 .row{display:grid;gap:1.5rem;padding-block:clamp(1.75rem,3vw,2.75rem);border-bottom:1px solid #8cadc03d}
