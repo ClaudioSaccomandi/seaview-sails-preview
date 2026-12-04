@@ -20,7 +20,7 @@
     const token = ++run;
     chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
     const n = tiles.filter(t => matches(t, cat)).length;
-    status.textContent = `Showing ${n} photo${n === 1 ? '' : 's'}: ${chip.dataset.name}`;
+    if (status) status.textContent = `Showing ${n} photo${n === 1 ? '' : 's'}: ${chip.dataset.name}`;
     const url = new URL(location.href);
     if (cat === 'all') url.searchParams.delete('cat'); else url.searchParams.set('cat', cat);
     url.hash = 'work';

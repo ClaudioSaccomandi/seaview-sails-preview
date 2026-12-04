@@ -7,10 +7,8 @@
 .chip:hover{background:#10233f14}
 .chip[aria-pressed="true"]{background:var(--navy);color:var(--cloth)}
 .chip-n{min-width:1.6em;padding:0 .35em;background:var(--brass);color:var(--night);font-size:.8125rem;text-align:center}
-.cloth .gallery-note{margin:.85rem 0 0;font-size:.9375rem}
-.cloth .gallery-status{margin:.15rem 0 1.25rem;font-size:.875rem;font-weight:700;color:var(--cloth-ink)}
-html:not(.js) .gallery-status{display:none}
-html:not(.js) .gallery-box{margin-top:1.25rem}
+/* Space between the filter chips (or the heading, if JS is off) and the grid. */
+.gallery-box{margin-top:1.25rem}
 
 /* Grid. The row height follows the column width, so landscapes take one row and portraits two */
 .gallery-box{container-type:inline-size}
