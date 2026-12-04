@@ -1,0 +1,87 @@
+/* Work gallery and lightbox (index.html only). Builds on the tokens in loft.css. */
+
+/* Filters: only useful with JavaScript */
+.chips{display:none;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0}
+.js .chips{display:flex}
+.chip{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:.35rem .9rem;border:2px solid var(--navy);background:transparent;color:var(--cloth-ink);font:700 .95rem/1.25 var(--body);cursor:pointer}
+.chip:hover{background:#10233f14}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--cloth)}
+.chip-n{min-width:1.6em;padding:0 .35em;background:var(--brass);color:var(--night);font-size:.8125rem;text-align:center}
+.cloth .gallery-note{margin:.85rem 0 0;font-size:.9375rem}
+.cloth .gallery-status{margin:.15rem 0 1.25rem;font-size:.875rem;font-weight:700;color:var(--cloth-ink)}
+html:not(.js) .gallery-status{display:none}
+html:not(.js) .gallery-box{margin-top:1.25rem}
+
+/* Grid. The row height follows the column width, so landscapes take one row and portraits two */
+.gallery-box{container-type:inline-size}
+.gallery{--cols:1;--gap:.75rem;--row:calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * .72);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:var(--row);grid-auto-flow:row dense;gap:var(--gap)}
+.tile{min-width:0;min-height:0}
+.tile[hidden]{display:none}
+.tile--portrait,.tile--square{grid-row:span 2}
+@container (min-width:20rem){.gallery{--cols:2;--gap:.6rem}}
+@container (max-width:39.9rem){.tile-tag{letter-spacing:.02em;font-size:.625rem}}
+@container (min-width:40rem){.gallery{--gap:1rem}}
+@container (min-width:56rem){
+  .gallery{--cols:3}
+  .tile--featured{grid-column:span 2;grid-row:span 2}
+  .tile--featured.tile--portrait{grid-row:span 4}
+}
+@container (min-width:68rem){.gallery{--cols:4}}
+
+.tile-link{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:var(--night);clip-path:polygon(0 0,100% 0,100% calc(100% - 1.25rem),calc(100% - 1.25rem) 100%,0 100%);transition:transform .25s,box-shadow .25s}
+.tile picture{display:block;width:100%;height:100%}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.tile-link:hover,.tile-link:focus-visible{transform:translateY(-4px);box-shadow:0 12px 24px #0a162655}
+.tile-link:hover img,.tile-link:focus-visible img{transform:scale(1.04)}
+/* the ring is drawn on top of the photo (an outline would be painted under it): brass with a night edge */
+.cloth .tile-link:focus-visible{clip-path:none;outline:3px solid transparent;outline-offset:-3px}
+.tile-link:focus-visible::after{content:"";position:absolute;inset:0;z-index:1;border:4px solid var(--brass);box-shadow:inset 0 0 0 2px var(--night);pointer-events:none}
+.tile-tag{position:absolute;left:0;bottom:0;max-width:calc(100% - 3.25rem);padding:.3rem .55rem;background:#0a1626e6;border-top:2px solid var(--brass);color:var(--ink);font:700 .6875rem/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.tile-zoom{position:absolute;right:.5rem;top:.5rem;display:grid;place-items:center;width:2.5rem;height:2.5rem;background:#0a1626d9;border:1px solid var(--brass);color:var(--brass);opacity:.9;transition:opacity .2s,background .2s}
+.tile-zoom svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (hover:hover){.tile-zoom{opacity:0}.tile-link:hover .tile-zoom,.tile-link:focus-visible .tile-zoom{opacity:1}}
+
+/* Filtering: CSS fallback when View Transitions are missing */
+.js .tile{transition:opacity .18s,transform .18s}
+.js .tile.is-out{opacity:0;transform:scale(.94)}
+/* with View Transitions the header and phone bar stay above the moving tiles */
+html.gallery-vt .top{view-transition-name:work-header}
+html.gallery-vt .bar{view-transition-name:work-bar}
+::view-transition-group(work-header),::view-transition-group(work-bar){z-index:10}
+
+/* Lightbox */
+html.lb-lock{overflow:hidden}
+.lb{position:fixed;inset:0;width:100%;max-width:100%;height:100vh;height:100dvh;max-height:none;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border:0;background:transparent;color:var(--ink);overflow:hidden;overscroll-behavior:contain;touch-action:none}
+.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+.lb::backdrop{background:#050c16f7}
+@supports (backdrop-filter:blur(8px)){.lb::backdrop{background:#050c16e0;backdrop-filter:blur(10px)}}
+.lb-tools,.lb-foot{position:relative;z-index:2}
+.lb-tools{display:flex;justify-content:flex-end;gap:.4rem;padding:.5rem}
+.lb button{display:grid;place-items:center;min-width:3rem;height:3rem;padding:0 .6rem;border:1px solid #8cadc0aa;background:#0a1626e6;color:var(--ink);font:700 1.5rem/1 var(--body);cursor:pointer;touch-action:manipulation}
+.lb button:hover{border-color:var(--brass);color:var(--brass)}
+.lb button:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+.lb button[aria-disabled="true"]{opacity:.4;cursor:default}
+.lb .lb-reset{font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase}
+.lb .lb-close{margin-left:.6rem;border-color:var(--brass)}
+.lb-stage{position:relative;min-width:0;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.lb-stage.is-zoomed{z-index:1;cursor:grab;overflow:hidden}
+.lb-stage.is-zoomed:active{cursor:grabbing}
+.lb-pan{position:absolute;transform-origin:50% 50%}
+.lb-pan.is-smooth{transition:transform .18s ease-out}
+.lb-frame{width:100%;height:100%;background:center/cover no-repeat}
+.lb-frame picture,.lb-frame img{display:block;width:100%;height:100%}
+.lb-frame img{-webkit-user-drag:none;pointer-events:none}
+.lb .lb-prev,.lb .lb-next{position:absolute;z-index:2;top:50%;translate:0 -50%}
+.lb-prev{left:.5rem}
+.lb-next{right:.5rem}
+.lb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .9rem;min-height:5.5rem;padding:.6rem 1rem;background:#0a1626;border-top:2px solid var(--brass);text-align:center}
+.lb-foot .tag{margin:0}
+.lb-foot p{margin:0;font-size:.9375rem;line-height:1.4}
+.lb-count{font:400 1.1rem/1 var(--display);color:var(--steel);white-space:nowrap}
+@media (max-height:30rem){.lb-tools{position:absolute;right:0;top:0}.lb[open]{grid-template-rows:minmax(0,1fr) auto}.lb-foot{min-height:0;padding-block:.3rem}}
+.lb::backdrop{transition:opacity .25s}
+.lb.is-closing::backdrop{opacity:0}
+.lb.is-closing .lb-tools,.lb.is-closing .lb-foot,.lb.is-closing .lb-prev,.lb.is-closing .lb-next{opacity:0;transition:opacity .2s}
+@media (prefers-reduced-motion:no-preference){.lb[open]::backdrop,.lb[open] .lb-tools,.lb[open] .lb-foot,.lb[open] .lb-prev,.lb[open] .lb-next{animation:lb-in .25s ease-out}}
+@media (prefers-reduced-motion:reduce){.tile-link:hover,.tile-link:focus-visible,.tile-link:hover img,.tile-link:focus-visible img{transform:none}.lb::backdrop{transition:none}}
+@keyframes lb-in{from{opacity:0}}

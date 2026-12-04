@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Circle-S favicon -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000">
+  <circle r="500" fill="#10233f"/>
+  <circle r="430" fill="none" stroke="#fff" stroke-width="34"/>
+  <path fill="none" stroke="#fff" stroke-width="112" d="M278 -202H-112C-188 -202 -232 -164 -232 -101C-232 -38 -188 0 -112 0H112C188 0 232 38 232 101C232 164 188 202 112 202H-282"/>
+</svg>

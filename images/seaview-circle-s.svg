@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Current circle-S mark (confirmed 3 Dec 2026).
+     Colour: navy #10233f (set "color" to reverse). The URL is live text in a fallback font, not the original typeface. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-580 -510 1160 1100" width="527" height="500" color="#10233f" role="img" aria-labelledby="t">
+  <title id="t">Seaview Sails circle-S mark</title>
+  <circle r="465" fill="none" stroke="currentColor" stroke-width="18"/>
+  <path fill="none" stroke="currentColor" stroke-width="112" transform="translate(0 -30)" d="M278 -202H-112C-188 -202 -232 -164 -232 -101C-232 -38 -188 0 -112 0H112C188 0 232 38 232 101C232 164 188 202 112 202H-282"/>
+  <path id="arc" fill="none" d="M-544 0A544 544 0 0 0 544 0"/>
+  <text font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="82" font-weight="700" fill="currentColor" text-anchor="middle">
+    <textPath href="#arc" startOffset="50%" textLength="1180" lengthAdjust="spacingAndGlyphs">www.seaviewsails.co.nz</textPath>
+  </text>
+</svg>
