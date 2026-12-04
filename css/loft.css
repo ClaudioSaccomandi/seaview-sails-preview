@@ -100,6 +100,20 @@ ul{padding-left:1.2rem}
 .hero .lede{max-width:36ch}
 .hero .actions{margin-top:1rem;gap:.5rem 1.25rem}
 .hero-copy{position:relative;z-index:2}
+/* North Sails agent mark, placed beside the North Sails blurb */
+.ns-blurb{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;min-width:0}
+.ns-blurb > :not(.ns-logo){min-width:0;flex:1}
+.ns-logo{display:block;width:4.75rem;height:auto;flex:none;border-radius:50%;box-shadow:0 0 0 2px #eef3f6}
+@media (min-width:40rem){
+  .ns-blurb{flex-direction:row;align-items:center;gap:1.25rem 1.5rem}
+  .ns-logo{width:6.5rem}
+}
+@media (min-width:60rem){
+  .ns-logo{width:7.5rem}
+  .row .ns-blurb{align-items:flex-start}
+  .row .ns-logo{margin-top:.2rem}
+}
+
 .hero-art{position:relative;margin-top:2rem}
 .hero-sail{position:absolute;right:-18%;top:-26rem;width:80%;opacity:.16;pointer-events:none}
 .window{position:relative;margin:0 auto 0 0;max-width:34rem}
